@@ -1,60 +1,94 @@
 import java.util.Scanner;
-
 public class ZooManagement {
+
+    // Variables membres
+    int nbrCages = 20;
+    String zooName = "my zoo";
+
+    // Méthode principale
     public static void main(String[] args) {
-        /* int nbrCages=20 ;
-        String zooName="my zoo";
-        //System.out.println(zooName+" "+ "comporte" +" " +nbrCages + " " + "cages");
-        Scanner input = new Scanner(System.in);
-        do {
-            System.out.print("Enter zoo name: ");
-            zooName = input.nextLine();
-            if (zooName.trim().isEmpty()) {
-                System.out.println("Invalid zoo name");
-            }
-        } while (zooName.trim().isEmpty()) ;
+        // prosit1
+        /*Scanner sc = new Scanner(System.in);
 
-        do {
-            System.out.print("Enter number of zoo cages: ");
-            if (input.hasNextInt()) {
-                nbrCages = input.nextInt();
-                if (nbrCages <= 0) {
-                    System.out.println("number of cages must be > 0 !!");
-                }
-            } else {
-                System.out.println("Invalid number of zoo cages");
-                input.next();
-            }
-        }  while (nbrCages <= 0);
+        ZooManagement zoo = new ZooManagement();
+
+        System.out.print("Entrez le nom du zoo : ");
+        zoo.zooName = sc.nextLine();
+
+        System.out.print("Entrez le nombre de cages : ");
+        zoo.nbrCages = sc.nextInt();
+
+        System.out.println(zoo.zooName + " " + "comporte"+ " " + zoo.nbrCages + " cages.");*/
 
 
-        System.out.println("zooName :"+" "+ zooName +" et" +" "+ "nbr de Cages:" + " " + nbrCages);
-
-        System.out.println("NomDuZoo"+" "+" comporte" +" "+ "X" + " " + "cages"); */
-
-        /*Animals lion= new Animals();
-        lion.family = "1";
-        lion.name = "lion";
-        lion.age = 7 ;
-        lion.isMammal = true;
-
-        Zoo myZoo= new Zoo();
-        myZoo.name = "myZoo";
-        myZoo.city = "Tunis" ;
-        myZoo.nbrCages = 25;
-        myZoo.animals= new Animal[10];*/
-
-        Animals lion = new Animals("1", "lion",7,true);
-
-        Zoo myZoo = new Zoo("myZoo", "tunis", 25);
 
 
-        System.out.println("Animal: " + lion.name + " Famille: " + lion.family + " Âge: " + lion.age + " Mammifère: " + lion.isMammal);
-        System.out.println("Zoo: " + myZoo.name + " Ville: " + myZoo.city + " Nombre de cages: " + myZoo.nbrCages);
+        //prosit2
+        /*// ce objet ce faire avec constructeur paramétré
+        Animal lion = new Animal("lion1", "lion", 5, true);
 
-        myZoo.displayZoo();
-        System.out.println(myZoo);
+        System.out.println("animal family : " + lion.family + " lion nom :" + lion.name + " age :" + lion.age +" isMammal :" + lion.isMammal);
+
+        // ce objet ce faire avec constructeur vide
+        Zoo myzoo= new Zoo();
+        myzoo.name="belvidére";
+        myzoo.city="ariana" ;
+        myzoo.nbrCages=20 ;
+        System.out.println("nom de zoo : " + myzoo.name + " city:" + myzoo.city + " nombre de cages  :" + myzoo.nbrCages );
+
+        myzoo.displayZoo();
+        System.out.println(myzoo.toString());
+
+        lion.displayAnimal();
+        System.out.println(lion); */
 
 
+        Zoo myZoo = new Zoo("My Zoo", "Tunis", 3);
+
+        Animal chat = new Animal("chat1", "michel", 5, true);
+        Animal chien = new Animal("chien1", "prince", 4, true);
+        Animal tigre= new Animal("tigre1", "tito", 6, true);
+
+
+
+        System.out.println(myZoo.addAnimal(chat));
+        System.out.println(myZoo.addAnimal(chien));
+        System.out.println(myZoo.addAnimal(tigre));
+
+
+        for (int i = 0; i < myZoo.nbrAnimals; i++) {
+            System.out.println(myZoo.animals[i]);
+        }
+
+        //myZoo.displayAnimals();
+
+        int index = myZoo.searchAnimal(chat);
+        System.out.println("Index de l’animal existant : " + index);
+
+        Animal chat2 = new Animal("chat1", "michel", 5, true);
+        int index2 = myZoo.searchAnimal(chat2);
+        System.out.println("Index du nouvel animal : " + index2);
+
+        myZoo.removeAnimal(tigre);
+
+        myZoo.displayAnimals();
+
+        if (myZoo.isZooFull()) {
+            System.out.println("Le zoo est plein !");
+        }
+        else {
+            System.out.println("Le zoo n'est pas plein.");
+        }
+
+        Zoo zoo1 = new Zoo("Zoo 1", "Tunis");
+        Zoo zoo2 = new Zoo("Zoo 2", "Sfax");
+
+        zoo1.addAnimal(new Animal("Felidae", "Simba", 5, true));
+        zoo2.addAnimal(new Animal("Elephantidae", "Dumbo", 10, true));
+
+        Zoo zooAvecPlusAnimaux = Zoo.comparerZoo(zoo1, zoo2);
+        System.out.println("Le zoo avec le plus d'animaux est : "
+                + zooAvecPlusAnimaux.name + " avec " + zooAvecPlusAnimaux.nbrAnimals + " animaux.");
     }
 }
+
