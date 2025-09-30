@@ -1,4 +1,7 @@
-import java.util.Scanner;
+package tn.esprit.gestionzoo.main;
+import tn.esprit.gestionzoo.entities.Animal;
+import tn.esprit.gestionzoo.entities.Zoo;
+
 public class ZooManagement {
 
     // Variables membres
@@ -10,7 +13,7 @@ public class ZooManagement {
         // prosit1
         /*Scanner sc = new Scanner(System.in);
 
-        ZooManagement zoo = new ZooManagement();
+        package1.ZooManagement zoo = new package1.ZooManagement();
 
         System.out.print("Entrez le nom du zoo : ");
         zoo.zooName = sc.nextLine();
@@ -25,12 +28,12 @@ public class ZooManagement {
 
         //prosit2
         /*// ce objet ce faire avec constructeur paramétré
-        Animal lion = new Animal("lion1", "lion", 5, true);
+        package2.Animal lion = new package2.Animal("lion1", "lion", 5, true);
 
         System.out.println("animal family : " + lion.family + " lion nom :" + lion.name + " age :" + lion.age +" isMammal :" + lion.isMammal);
 
         // ce objet ce faire avec constructeur vide
-        Zoo myzoo= new Zoo();
+        package2.Zoo myzoo= new package2.Zoo();
         myzoo.name="belvidére";
         myzoo.city="ariana" ;
         myzoo.nbrCages=20 ;
@@ -43,7 +46,7 @@ public class ZooManagement {
         System.out.println(lion); */
 
 
-        Zoo myZoo = new Zoo("My Zoo", "Tunis", 3);
+        Zoo myZoo = new Zoo("My package2.Zoo", "Tunis", 3);
 
         Animal chat = new Animal("chat1", "michel", 5, true);
         Animal chien = new Animal("chien1", "prince", 4, true);
@@ -56,11 +59,11 @@ public class ZooManagement {
         System.out.println(myZoo.addAnimal(tigre));
 
 
-        for (int i = 0; i < myZoo.nbrAnimals; i++) {
-            System.out.println(myZoo.animals[i]);
+        for (int i = 0; i < myZoo.getNbrAnimals(); i++) {
+            System.out.println(myZoo.getAnimals()[i]);
         }
 
-        //myZoo.displayAnimals();
+        myZoo.displayAnimals();
 
         int index = myZoo.searchAnimal(chat);
         System.out.println("Index de l’animal existant : " + index);
@@ -80,15 +83,15 @@ public class ZooManagement {
             System.out.println("Le zoo n'est pas plein.");
         }
 
-        Zoo zoo1 = new Zoo("Zoo 1", "Tunis");
-        Zoo zoo2 = new Zoo("Zoo 2", "Sfax");
+        Zoo zoo1 = new Zoo("package2.Zoo 1", "Tunis",17);
+        Zoo zoo2 = new Zoo("package2.Zoo 2", "Sfax",14);
 
         zoo1.addAnimal(new Animal("Felidae", "Simba", 5, true));
         zoo2.addAnimal(new Animal("Elephantidae", "Dumbo", 10, true));
 
         Zoo zooAvecPlusAnimaux = Zoo.comparerZoo(zoo1, zoo2);
         System.out.println("Le zoo avec le plus d'animaux est : "
-                + zooAvecPlusAnimaux.name + " avec " + zooAvecPlusAnimaux.nbrAnimals + " animaux.");
+                + zooAvecPlusAnimaux.getName() + " avec " + zooAvecPlusAnimaux.getNbrAnimals() + " animaux.");
     }
 }
 
