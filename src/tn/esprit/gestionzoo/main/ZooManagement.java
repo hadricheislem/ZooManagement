@@ -1,5 +1,9 @@
 package tn.esprit.gestionzoo.main;
 import tn.esprit.gestionzoo.entities.Animal;
+import tn.esprit.gestionzoo.entities.Aquatic;
+import tn.esprit.gestionzoo.entities.Dolphin;
+import tn.esprit.gestionzoo.entities.Penguin;
+import tn.esprit.gestionzoo.entities.Terrestre;
 import tn.esprit.gestionzoo.entities.Zoo;
 
 public class ZooManagement {
@@ -45,7 +49,7 @@ public class ZooManagement {
         lion.displayAnimal();
         System.out.println(lion); */
 
-
+        /*
         Zoo myZoo = new Zoo("My package2.Zoo", "Tunis", 3);
 
         Animal chat = new Animal("chat1", "michel", 5, true);
@@ -91,7 +95,25 @@ public class ZooManagement {
 
         Zoo zooAvecPlusAnimaux = Zoo.comparerZoo(zoo1, zoo2);
         System.out.println("Le zoo avec le plus d'animaux est : "
-                + zooAvecPlusAnimaux.getName() + " avec " + zooAvecPlusAnimaux.getNbrAnimals() + " animaux.");
+                + zooAvecPlusAnimaux.getName() + " avec " + zooAvecPlusAnimaux.getNbrAnimals() + " animaux.");*/
+
+        Aquatic fish=new  Aquatic("mer",1,"fish1","family1",false);
+        System.out.println(fish);
+        fish.swim();
+
+        Dolphin dolphin=new Dolphin("dolphin1","family1",2,true,3);
+        System.out.println(dolphin);
+        dolphin.swim();
+
+        Penguin penguin = new Penguin("penguin1","family1",3,false,6);
+        System.out.println(penguin);
+        penguin.dive();
+
+        Terrestre lion = new Terrestre("Simba","family1", 5, true, 4);
+        Terrestre spider = new Terrestre("spider","family3", 2, false, 8);
+        System.out.println(lion);
+        System.out.println(spider);
+
     }
 }
 

@@ -23,7 +23,7 @@ public class Zoo {
         return name;
     }
     public void setName(String name) {
-        if(name == null || name.isEmpty()){
+        if(name == null || name.isEmpty()){ //if(name.equals="") ou isblack
             System.out.println("Nom du zoo vide !");
         } else {
             this.name = name;

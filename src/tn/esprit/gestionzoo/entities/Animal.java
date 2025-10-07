@@ -49,7 +49,7 @@ public class Animal {
     }
     public void setAge(int age){
         if (age<0){
-            System.out.println("Age vide !");
+            System.out.println("Age must be positive !");
         }
         else{
             this.age = age;
