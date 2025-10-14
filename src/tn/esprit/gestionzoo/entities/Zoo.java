@@ -6,6 +6,9 @@ public class Zoo {
     private String city ;
     public int nbrCages=25 ;
 
+    private Aquatic[] aquaticAnimals = new Aquatic[10];
+
+
 
 
     // Constructeur vide
@@ -126,7 +129,55 @@ public class Zoo {
     public int getNbrAnimals() {
         return nbrAnimals;
     }
+
+
+    private int aquaticCount = 0;
+    public void addAquaticAnimal(Aquatic aquatic){
+        if (aquaticCount < aquaticAnimals.length){
+            aquaticAnimals[aquaticCount] = aquatic;
+            aquaticCount++;
+        }
+        else {
+            System.out.println("Impossible d'ajouter une autre animale  zoo !");
+        }
     }
+
+    public void displayAquaticSwim() {
+        for (int i=0 ; i<aquaticCount; i++){
+            aquaticAnimals[i].swim();
+        }
+    }
+
+
+    public float maxPenguinSwimmingDepth() {
+        float maxDepth =0;
+        for (int i=0 ; i<aquaticCount; i++){
+            if (aquaticAnimals[i] instanceof Penguin){
+                Penguin p = (Penguin)   aquaticAnimals[i];
+                if (p.getSwimmingDepth() > maxDepth){
+                    maxDepth = p.getSwimmingDepth();
+                }
+            }
+        }
+        return maxDepth;
+    }
+
+
+    public void displayNumberOfAquaticsByType() {
+        int dolphinCount = 0;
+        int penguinCount = 0;
+        for (int i = 0; i < aquaticCount; i++) {
+            if (aquaticAnimals[i] instanceof Penguin) {
+                penguinCount++;
+            } else if (aquaticAnimals[i] instanceof Dolphin) {
+                dolphinCount++;
+
+            }
+        }
+        System.out.println("le nombre de dophin dans zoo :" + " " + dolphinCount + " " + "le nombre de peguin dans zoo :" + " " + penguinCount);
+    }
+    }
+
 
 
 

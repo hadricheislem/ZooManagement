@@ -11,18 +11,22 @@ public class Dolphin extends Aquatic {
     }
 
     public float getSwimmingSpeed(){
+
         return swimmingSpeed;
     }
 
     public void setSwimmingSpeed(float swimmingSpeed){
+
         this.swimmingSpeed = swimmingSpeed;
     }
 
     public void swim(){
+
         System.out.println("this dolphin is swimming");
     }
 
     public String toString(){
+
         return super.toString()+";"+" "+"swimmingSpeed"+swimmingSpeed;
     }
 

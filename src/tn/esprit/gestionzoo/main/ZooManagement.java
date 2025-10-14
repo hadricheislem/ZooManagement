@@ -1,9 +1,6 @@
 package tn.esprit.gestionzoo.main;
-import tn.esprit.gestionzoo.entities.Animal;
-import tn.esprit.gestionzoo.entities.Aquatic;
 import tn.esprit.gestionzoo.entities.Dolphin;
 import tn.esprit.gestionzoo.entities.Penguin;
-import tn.esprit.gestionzoo.entities.Terrestre;
 import tn.esprit.gestionzoo.entities.Zoo;
 
 public class ZooManagement {
@@ -26,8 +23,6 @@ public class ZooManagement {
         zoo.nbrCages = sc.nextInt();
 
         System.out.println(zoo.zooName + " " + "comporte"+ " " + zoo.nbrCages + " cages.");*/
-
-
 
 
         //prosit2
@@ -97,6 +92,8 @@ public class ZooManagement {
         System.out.println("Le zoo avec le plus d'animaux est : "
                 + zooAvecPlusAnimaux.getName() + " avec " + zooAvecPlusAnimaux.getNbrAnimals() + " animaux.");*/
 
+        //prosit5
+        /*
         Aquatic fish=new  Aquatic("mer",1,"fish1","family1",false);
         System.out.println(fish);
         fish.swim();
@@ -113,7 +110,40 @@ public class ZooManagement {
         Terrestre spider = new Terrestre("spider","family3", 2, false, 8);
         System.out.println(lion);
         System.out.println(spider);
+*/
+
+        Zoo zoo = new Zoo("zoo1", "ariana", 10);
+        Dolphin dolphin = new Dolphin("dolphin1", "family1", 2, true, 3);
+        Dolphin dolphin1 = new Dolphin("dolphin1", "family1", 2, true, 3);
+        Dolphin dolphin2 = new Dolphin("dolphin2", "family1", 6, true, 7);
+
+        Penguin penguin = new Penguin("penguin1", "family1", 3, false, 6);
+        Penguin penguin1 = new Penguin("penguin2", "family1", 1, false, 4);
+
+        zoo.addAquaticAnimal(dolphin);
+        zoo.addAquaticAnimal(dolphin1);
+        zoo.addAquaticAnimal(dolphin2);
+
+        zoo.addAquaticAnimal(penguin);
+        zoo.addAquaticAnimal(penguin1);
+
+        zoo.displayAquaticSwim();
+
+        float max = zoo.maxPenguinSwimmingDepth();
+        System.out.println("Max Swimming Depth: " + max);
+
+        zoo.displayNumberOfAquaticsByType();
+
+        System.out.println(dolphin.equals(dolphin1));
+        System.out.println(dolphin.equals(dolphin2));
+
 
     }
-}
+
+
+
+
+
+    }
+
 

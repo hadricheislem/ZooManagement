@@ -1,6 +1,6 @@
 package tn.esprit.gestionzoo.entities;
 
-public class Aquatic extends Animal{
+public abstract class Aquatic extends Animal{
     private String habitat ;
 
     public Aquatic(){
@@ -12,18 +12,29 @@ public class Aquatic extends Animal{
     }
 
     public String getHabitat() {
+
         return habitat;
     }
     public void setHabitat(String habitat) {
+
         this.habitat = habitat;
     }
 
-    public void swim(){
-        System.out.println("this aquatic animal is swimming");
-    }
+    public abstract  void swim();
 
     public String toString(){
+
         return super.toString()+" habitat: "+habitat;
     }
 
-}
+    @Override
+    public boolean equals (Object obj) {
+        if (this == obj) {
+            return true;
+        } else if (obj == null) {
+            return false;
+        }
+
+
+    }
+
