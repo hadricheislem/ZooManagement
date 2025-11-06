@@ -1,4 +1,8 @@
 package tn.esprit.gestionzoo.entities;
+import tn.esprit.gestionzoo.exception.ZooFullException;
+import tn.esprit.gestionzoo.exception.InvalidAgeException;
+
+
 
 public class Zoo {
     private Animal[] animals ;
@@ -45,8 +49,7 @@ public class Zoo {
     }
 
     public void displayZoo() {
-        System.out.println("package2.Zoo : " + name + " de city " + city +
-                " contient " + nbrCages + " cages.");
+        System.out.println("package2.Zoo : " + name + " de city " + city +  " contient " + nbrCages + " cages.");
     }
 
     @Override
@@ -56,26 +59,28 @@ public class Zoo {
 
 
     private int nbrAnimals = 0;
-    public boolean addAnimal(Animal animal) {
+    public void addAnimal(Animal animal) throws ZooFullException, InvalidAgeException {
         // Vérifier si le zoo est plein
         if (isZooFull()) {
-            System.out.println("Impossible d'ajouter une autre animale  zoo plein !");
-            return false;
+            throw new ZooFullException("impossible d'ajouter un autre animal : zoo est plein");
+
+        }
+
+        if (animal.getAge() < 0){
+            throw new InvalidAgeException("impossible d'ajouter " +animal.getAge() + " !!");
         }
 
         // Vérifier si l’animal existe déjà (par nom)
         for (int i = 0; i < nbrAnimals; i++) {
-            if (animals[i].getName().equals(animal.getName())) {
-                System.out.println("possible d'ajouter " + animal.getName() + " : animal déjà présent !");
-                return false;
+            if ( animals[i].getName().equals(animal.getName())) {
+                System.out.println("impossible d'ajouter " + animal.getName() + " : animal déjà présent !");
             }
         }
 
         // Ajouter l’animal
         animals[nbrAnimals] = animal;
         nbrAnimals++;
-        System.out.println( animal.getName() + " ajouté avec succès !");
-        return true;
+        System.out.println(  " l'animal ajouté avec succès !");
     }
 
     public boolean removeAnimal(Animal animal) {

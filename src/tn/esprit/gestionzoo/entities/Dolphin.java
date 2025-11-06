@@ -27,7 +27,7 @@ public class Dolphin extends Aquatic {
 
     public String toString(){
 
-        return super.toString()+";"+" "+"swimmingSpeed"+swimmingSpeed;
+        return super.toString()+";"+" "+"swimmingSpeed"+getSwimmingSpeed();
     }
 
 }
