@@ -1,6 +1,6 @@
 package tn.esprit.gestionzoo.entities;
 
-public class Terrestre extends Animal{
+public class Terrestre extends Animal implements Omnivore <Food> {
     private int nbrLegs ;
 
     public Terrestre(){
@@ -23,5 +23,15 @@ public class Terrestre extends Animal{
         return super.toString()+";"+" "+"nombre de legs"+nbrLegs;
     }
 
+
+    public void eatMeat(Food meat) {
+        System.out.println("the animal eat meat");
+    }
+    public void eatPlant(Food plant) {
+        System.out.println("the animal eat plant");
+    }
+    public void eatPlantAndMeat(Food food) {
+        System.out.println("the animal eat plant, and meat");
+    }
 
 }

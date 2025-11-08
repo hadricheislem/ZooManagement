@@ -1,6 +1,6 @@
 package tn.esprit.gestionzoo.entities;
 
-public abstract class Aquatic extends Animal {
+public class Aquatic extends Animal implements Carnivore<Food> {
     private String habitat;
 
     public String getHabitat() {
@@ -21,7 +21,7 @@ public abstract class Aquatic extends Animal {
         this.setHabitat (habitat);
     }
 
-    public abstract void swim();
+    //public abstract void swim();
 
     public String toString() {
 
@@ -40,5 +40,9 @@ public abstract class Aquatic extends Animal {
             if (this instanceof)
         }
     }*/
+
+    public void eatMeat(Food meat) {
+        System.out.println("the animal eat meat");
+    }
 }
 

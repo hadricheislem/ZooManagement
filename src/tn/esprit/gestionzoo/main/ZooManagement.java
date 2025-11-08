@@ -1,8 +1,5 @@
 package tn.esprit.gestionzoo.main;
-import tn.esprit.gestionzoo.entities.Animal;
-import tn.esprit.gestionzoo.entities.Dolphin;
-import tn.esprit.gestionzoo.entities.Penguin;
-import tn.esprit.gestionzoo.entities.Zoo;
+import tn.esprit.gestionzoo.entities.*;
 import tn.esprit.gestionzoo.exception.InvalidAgeException;
 import tn.esprit.gestionzoo.exception.ZooFullException;
 
@@ -142,7 +139,7 @@ public class ZooManagement {
         System.out.println(dolphin.equals(dolphin2));*/
 
         //prosit 7
-        Zoo zoo = new Zoo("mon zoo","ariana", 3);
+        /*Zoo zoo = new Zoo("mon zoo","ariana", 3);
         Dolphin dolphin = new Dolphin("dolphin1", "family1", -2, true, 3);
         Penguin penguin = new Penguin("islem", "hadriche", 3, false, 6);
         Animal lion = new Animal("lion", "family1", 3, true);
@@ -165,10 +162,28 @@ public class ZooManagement {
         catch (InvalidAgeException e) {
             System.out.println("erreur :" + e.getMessage());
 
-        }
+        }*/
 
+
+
+        //prosit8
+
+        Dolphin dolphin = new Dolphin("dolphin1", "family1", 2, true, 3);
+        System.out.println("test de dolphin");
+        dolphin.eatMeat(Food.MEAT);
+
+        Penguin penguin = new Penguin("penguin", "family1", 3, false, 6);
+        System.out.println("test de penguin");
+        penguin.eatMeat(Food.PLANT);
+
+        Terrestre bear = new Terrestre("bear", "family1", 4, true, 2);
+        System.out.println("test de bear");
+        bear.eatMeat(Food.MEAT);
+        bear.eatPlant(Food.PLANT);
+        bear.eatPlantAndMeat(Food.BOTH);
 
     }
+
 
 
 
