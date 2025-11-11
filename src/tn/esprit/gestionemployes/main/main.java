@@ -2,10 +2,13 @@ package tn.esprit.gestionemployes.main;
 
 import tn.esprit.gestionemployes.entities.Employe;
 import tn.esprit.gestionemployes.entities.SocieteArrayList;
+import tn.esprit.gestionemployes.entities.DepartementHashSet;
+import tn.esprit.gestionemployes.entities.Departement;
 
 public class main {
     public static void main(String[] args) {
-        SocieteArrayList s=new SocieteArrayList();
+        //prosit9
+        /*SocieteArrayList s=new SocieteArrayList();
 
         Employe e1=new Employe(1,"islem","hadriche","cybersécutité",3);
         Employe e2=new Employe(2,"foulen1","benfoulen1","marketing",1);
@@ -28,9 +31,33 @@ public class main {
 
         System.out.println("trie de l'employe");
         s.trierEmployeParId();
+*/
+        //prosit10
+        DepartementHashSet service = new DepartementHashSet();
+
+
+        Departement d1 = new Departement(1, "Informatique", 25);
+        Departement d2 = new Departement(2, "Ressources Humaines", 10);
+        Departement d3 = new Departement(3, "Finance", 15);
+
+
+        service.ajouterDepartement(d1);
+        service.ajouterDepartement(d2);
+        service.ajouterDepartement(d3);
+
+
+        service.displayDepartement();
+
+
+        System.out.println("Recherche 'Finance' : " + service.rechercherDepartement("Finance"));
+
+
+
+        service.supprimerDepartement(d2);
+        service.displayDepartement();
 
 
 
 
-    }
-}
+
+}}

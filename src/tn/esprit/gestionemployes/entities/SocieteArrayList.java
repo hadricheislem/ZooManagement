@@ -64,6 +64,7 @@ public class SocieteArrayList implements IGestion<Employe> {
                 return e1.getGrade() - e2.getGrade();
             return e1.getNom().compareToIgnoreCase(e2.getNom());
         });
+
         System.out.println("liste triée par nom, département et grade");
 
 
